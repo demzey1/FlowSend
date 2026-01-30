@@ -1,0 +1,291 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* CrossSend Premium Design System - Dark Mode First */
+
+@layer base {
+  :root {
+    /* Dark mode is default - premium charcoal/navy palette */
+    --background: 240 15% 4%;
+    --foreground: 220 20% 95%;
+
+    --card: 240 12% 8%;
+    --card-foreground: 220 20% 95%;
+
+    --popover: 240 12% 10%;
+    --popover-foreground: 220 20% 95%;
+
+    /* Premium purple/blue accent */
+    --primary: 252 87% 64%;
+    --primary-foreground: 240 15% 4%;
+
+    --secondary: 240 10% 14%;
+    --secondary-foreground: 220 20% 90%;
+
+    --muted: 240 10% 16%;
+    --muted-foreground: 220 15% 55%;
+
+    --accent: 252 60% 50%;
+    --accent-foreground: 220 20% 95%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 220 20% 95%;
+
+    /* Success state */
+    --success: 142 76% 45%;
+    --success-foreground: 220 20% 95%;
+
+    /* Warning state */
+    --warning: 38 92% 50%;
+    --warning-foreground: 240 15% 4%;
+
+    --border: 240 10% 18%;
+    --input: 240 10% 14%;
+    --ring: 252 87% 64%;
+
+    --radius: 0.75rem;
+
+    /* Glassmorphism tokens */
+    --glass-bg: 240 12% 8% / 0.6;
+    --glass-border: 240 10% 25% / 0.3;
+    --glass-blur: 16px;
+
+    /* Gradient tokens */
+    --gradient-primary: linear-gradient(135deg, hsl(252 87% 64%) 0%, hsl(280 70% 55%) 100%);
+    --gradient-subtle: linear-gradient(135deg, hsl(240 12% 12%) 0%, hsl(250 15% 10%) 100%);
+    --gradient-glow: radial-gradient(ellipse at center, hsl(252 87% 64% / 0.15) 0%, transparent 70%);
+
+    /* Shadow tokens */
+    --shadow-sm: 0 2px 8px -2px hsl(0 0% 0% / 0.4);
+    --shadow-md: 0 8px 24px -8px hsl(0 0% 0% / 0.5);
+    --shadow-lg: 0 16px 48px -16px hsl(0 0% 0% / 0.6);
+    --shadow-glow: 0 0 40px -10px hsl(252 87% 64% / 0.3);
+
+    /* Sidebar (keeping for shadcn compatibility) */
+    --sidebar-background: 240 12% 6%;
+    --sidebar-foreground: 220 15% 70%;
+    --sidebar-primary: 252 87% 64%;
+    --sidebar-primary-foreground: 240 15% 4%;
+    --sidebar-accent: 240 10% 12%;
+    --sidebar-accent-foreground: 220 20% 90%;
+    --sidebar-border: 240 10% 15%;
+    --sidebar-ring: 252 87% 64%;
+  }
+
+  /* Light mode override (optional, keeping for accessibility) */
+  .light {
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+    --primary: 252 87% 50%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 210 40% 96.1%;
+    --secondary-foreground: 222.2 47.4% 11.2%;
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+    --accent: 252 60% 50%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 252 87% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+
+  /* Smooth scrolling */
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer components {
+  /* Glassmorphism card */
+  .glass-card {
+    @apply relative overflow-hidden rounded-xl border border-border/30 bg-card/60 backdrop-blur-xl;
+    box-shadow: var(--shadow-md);
+  }
+
+  .glass-card::before {
+    content: '';
+    @apply absolute inset-0 -z-10;
+    background: var(--gradient-subtle);
+  }
+
+  /* Glow effect on hover */
+  .glow-hover {
+    @apply transition-shadow duration-300;
+  }
+
+  .glow-hover:hover {
+    box-shadow: var(--shadow-glow);
+  }
+
+  /* Premium button with gradient */
+  .btn-premium {
+    @apply relative overflow-hidden rounded-lg px-6 py-3 font-medium text-primary-foreground transition-all duration-300;
+    background: var(--gradient-primary);
+  }
+
+  .btn-premium:hover {
+    @apply scale-[1.02];
+    box-shadow: var(--shadow-glow);
+  }
+
+  .btn-premium:active {
+    @apply scale-[0.98];
+  }
+
+  .btn-premium:disabled {
+    @apply opacity-50 cursor-not-allowed scale-100;
+    box-shadow: none;
+  }
+
+  /* Network badge */
+  .network-badge {
+    @apply inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium;
+    @apply bg-secondary/80 text-secondary-foreground border border-border/50;
+  }
+
+  /* Trust badge */
+  .trust-badge {
+    @apply inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium;
+    @apply bg-success/10 text-success border border-success/20;
+  }
+
+  /* Input with glow focus */
+  .input-glow {
+    @apply transition-all duration-200;
+  }
+
+  .input-glow:focus {
+    box-shadow: 0 0 0 3px hsl(var(--primary) / 0.2);
+  }
+
+  /* Skeleton loader */
+  .skeleton {
+    @apply animate-pulse rounded bg-muted;
+  }
+
+  /* Progress step */
+  .progress-step {
+    @apply flex items-center gap-3;
+  }
+
+  .progress-step-indicator {
+    @apply flex h-8 w-8 items-center justify-center rounded-full text-sm font-medium transition-all duration-300;
+  }
+
+  .progress-step-indicator.pending {
+    @apply bg-muted text-muted-foreground;
+  }
+
+  .progress-step-indicator.active {
+    @apply bg-primary text-primary-foreground;
+    animation: pulse-glow 2s ease-in-out infinite;
+  }
+
+  .progress-step-indicator.complete {
+    @apply bg-success text-success-foreground;
+  }
+
+  .progress-step-indicator.failed {
+    @apply bg-destructive text-destructive-foreground;
+  }
+}
+
+@layer utilities {
+  /* Text gradient */
+  .text-gradient {
+    @apply bg-clip-text text-transparent;
+    background-image: var(--gradient-primary);
+  }
+
+  /* Fade in animation */
+  .fade-in {
+    animation: fadeIn 0.3s ease-out;
+  }
+
+  /* Slide up animation */
+  .slide-up {
+    animation: slideUp 0.4s ease-out;
+  }
+
+  /* Scale in animation */
+  .scale-in {
+    animation: scaleIn 0.2s ease-out;
+  }
+}
+
+/* Keyframes */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 0 0 hsl(var(--primary) / 0.4);
+  }
+  50% {
+    box-shadow: 0 0 20px 4px hsl(var(--primary) / 0.2);
+  }
+}
+
+/* Custom scrollbar for webkit browsers */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply rounded-full bg-border;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-muted-foreground/30;
+}
